@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Seeker Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Buttons */
+        .btn {
+            background-color: #2563eb;
+            /*Iblue-600*/
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #f47640;
+        }
+
+        /* Card Styling */
+        .card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .dark .card {
+            background: #454965d3;
+            /* dark:bg-gray-800 */
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .skill {
+            background: #f3f4f6;
+            padding: 0.4rem 0.8rem;
+            border-radius: 1rem;
+            font-size: 0.85rem;
+        }
+
+        .dark .skill {
+            background: #6584b7;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-900 dark:bg-gray-500 dark:text-black-900 transition-colors duration-300">
+    <!-- Fixed Back Button -->
+    <div class="fixed top-4 left-4 z-50 group">
+        <button onclick="history.back()"
+            class="bg-gray-700 text-white w-8 h-8 flex items-center justify-center rounded-full shadow-lg hover:bg-gray-800 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+        </button>
+        <!-- Tooltip -->
+        <span class="absolute left-12 top-1/2 -translate-y-1/2 bg-gray-800 text-white text-xs px-2 py-1 rounded 
+    opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 
+    transition-all duration-300 delay-300">
+            Go Back
+        </span>
+    </div>
+
+    <!-- DARK MODE TOGGLE -->
+    <div class="absolute top-4 right-6 flex items-center gap-3">
+        <button id="darkModeToggle" class="btn">🌙</button>
+    </div>
+
+    <!-- HEADER -->
+    <header class="bg-white dark:bg-blue-300 shadow-md p-6 flex items-start space-x-[10px] pl-12">
+        <img id="profile-pic" src="https://via.placeholder.com/120" alt="Profile Picture"
+            class="w-28 h-28 rounded-full border-4 border-blue-500 cursor-pointer ">
+        <input type="file" id="upload-pic" class="hidden" accept="image/*">
+        <div>
+            <h1 id="name" class="text-2xl font-bold">Your Name</h1>
+            <p id="headline" class="text-gray-600 dark:text-gray-300 font-bold">Your Tagline</p>
+            <button id="editBtn" class="px-3 py-1 mt-3 rounded bg-blue-500 text-white">Edit</button>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto mt-8 p-4 space-y-8">
+
+        <!-- ABOUT -->
+        <section class="card">
+            <h2 class="section-title">About Me</h2>
+            <p id="about">Short bio about yourself...</p>
+            <button data-edit="about" class="btn mt-3">Edit</button>
+        </section>
+
+        <!-- SKILLS -->
+        <section class="card">
+            <h2 class="section-title">Skills</h2>
+            <ul id="skills" class="flex flex-wrap gap-2">
+                <li class="skill">JavaScript</li>
+                <li class="skill">Python</li>
+                <li class="skill">React</li>
+            </ul>
+            <button data-edit="skills" class="btn mt-3">Edit</button>
+        </section>
+
+        <!-- RESUME -->
+        <section class="card">
+            <h2 class="section-title">Resume</h2>
+            <input type="file" id="resumeUpload" class="hidden" accept=".pdf,.doc,.docx">
+            <button id="uploadResumeBtn" class="btn">Upload Resume</button>
+            <div id="resumeLink" class="mt-2 text-sm text-blue-600"></div>
+        </section>
+
+        <!-- LANGUAGES -->
+        <section class="card">
+            <h2 class="section-title">Languages</h2>
+            <ul id="languages" class="flex flex-wrap gap-2">
+                <li class="language"> English</li>
+                <li class="language"> Hindi</li>
+            </ul>
+            <button data-edit="languages" class="btn mt-3">Edit</button>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section class="card">
+            <h2 class="section-title">Experience</h2>
+            <p id="experience">No experience added</p>
+            <button data-edit="experience" class="btn mt-3">Edit</button>
+        </section>
+
+        <!-- EDUCATION -->
+        <section class="card">
+            <h2 class="section-title">Education</h2>
+            <p id="education">Not added yet</p>
+            <button data-edit="education" class="btn mt-3">Edit</button>
+        </section>
+
+        <!-- JOB PREFERENCES -->
+        <section class="card">
+            <h2 class="section-title">Job Preferences</h2>
+            <p id="jobPreferences">Preferred Role: | Location: | Expected Salary: </p>
+            <button data-edit="jobPreferences" class="btn mt-3">Edit</button>
+        </section>
+
+        <!-- SOCIAL LINKS -->
+        <section class="card">
+            <h2 class="section-title">Social Media Links</h2>
+            <ul id="socialLinks" class="list-disc pl-6 space-y-2"></ul>
+            <button id="addLinkBtn" class="btn mt-3">Add Link</button>
+        </section>
+
+        <!-- Hidden modal for Social link-->
+        <div id="socialModal" class="hidden fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+            <div class="bg-white p-6 rounded-2xl shadow-lg w-80">
+                <h3 id="modalTitle" class="text-lg font-semibold mb-3">Add Social Link</h3>
+
+                <input type="text" id="socialName" placeholder="Platform Name (e.g., GitHub)"
+                    class="w-full px-3 py-2 border rounded-lg mb-2">
+                <input type="url" id="socialURL" placeholder="Profile URL"
+                    class="w-full px-3 py-2 border rounded-lg mb-3">
+
+                <div class="flex justify-end gap-2">
+                    <button id="cancelBtn" class="px-3 py-1 rounded-lg bg-gray-300">Cancel</button>
+                    <button id="saveLinkBtn" class="px-3 py-1 rounded-lg bg-blue-600 text-white">Save</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- REFERENCES -->
+        <section class="card">
+            <h2 class="section-title">References</h2>
+            <p id="references">No references yet</p>
+            <button data-edit="references" class="btn mt-3">Add Reference</button>
+        </section>
+
+    </main>
+
+    <!-- EDIT MODAL -->
+    <div id="editModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg w-80">
+            <h2 id="modalTitle" class="text-lg font-bold mb-4">Edit Profile</h2>
+
+            <h4 class="text-white"> Dropdown </h4>
+            <select id="fieldSelect" class="border p-2 w-full mb-4 rounded">
+                <option value="name">Name</option>
+                <option value="headline">Tagline</option>
+            </select>
+
+            <h4 class="text-white"> Input </h4>
+            <input type="text" id="modalInput" class="border p-2 w-full mb-4 rounded" />
+
+            <div class="flex justify-end space-x-2">
+                <button id="cancelEdit" class="px-3 py-1 rounded bg-gray-400 text-white">Cancel</button>
+                <button id="saveEdit" class="px-3 py-1 rounded bg-blue-500 text-white">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="editModals" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg w-80">
+            <h2 id="modalTitles" class="text-lg font-bold mb-4">Edit</h2>
+            <div id="modalFieldContainer" class="mb-4"></div>
+
+            <div class="flex justify-end space-x-2">
+                <button id="cancelEdit2" class="px-3 py-1 rounded bg-gray-400 text-white">Cancel</button>
+                <button id="saveEdit2" class="px-3 py-1 rounded bg-blue-500 text-white">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center py-6 text-sm text-gray-500 dark:text-gray-400">
+        © 2025 Job-Portal Platform
+    </footer>
+
+    <script>
+        // === PROFILE PIC UPLOAD ===
+        const profilePic = document.getElementById("profile-pic");
+        const uploadPic = document.getElementById("upload-pic");
+
+        profilePic.addEventListener("click", () => uploadPic.click());
+        uploadPic.addEventListener("change", (e) => {
+            const file = e.target.files[0];
+            if (file) profilePic.src = URL.createObjectURL(file);
+        });
+
+        // === DARK MODE TOGGLE ===
+        const darkModeToggle = document.getElementById("darkModeToggle");
+        darkModeToggle.addEventListener("click", () => {
+            document.documentElement.classList.toggle("dark");
+            if (document.documentElement.classList.contains("dark")) {
+                darkModeToggle.textContent = "☀️";
+            } else {
+                darkModeToggle.textContent = "🌙";
+            }
+        });
+
+
+        // === MODAL LOGIC ===
+
+        const modals = document.getElementById("editModals");
+        const modalTitles = document.getElementById("modalTitles");
+        const saveOtherBtn = document.getElementById("saveEdit2");
+        const cancelOtherBtn = document.getElementById("cancelEdit2");
+        const modalFieldContainer = document.getElementById("modalFieldContainer");
+        let currentEditTargets = null;
+        let activeInputElement = null;
+
+        // Open Other Fields Modal
+        document.querySelectorAll("[data-edit]").forEach(button => {
+            button.addEventListener("click", () => {
+                const targetId = button.getAttribute("data-edit");
+                currentEditTargets = document.getElementById(targetId);
+
+                modalTitles.textContent = `Edit ${targetId.charAt(0).toUpperCase() + targetId.slice(1)}`;
+                modalFieldContainer.innerHTML = "";
+
+                if (targetId === "skills" || targetId === "languages") {
+                    activeInputElement = document.createElement("input");
+                    activeInputElement.type = "text";
+                    activeInputElement.className = "border p-2 w-full rounded mb-4";
+                    activeInputElement.value = Array.from(currentEditTargets.querySelectorAll("li"))
+                        .map(li => li.innerText)
+                        .join(", ");
+                } else if (targetId === "experience") {
+                    activeInputElement = document.createElement("textarea");
+                    activeInputElement.rows = 5;
+                    activeInputElement.className = "border p-2 w-full rounded";
+                    activeInputElement.value = Array.from(currentEditTargets.querySelectorAll("li"))
+                        .map(li => li.innerText)
+                        .join("\n");
+                } else {
+                    activeInputElement = document.createElement("input");
+                    activeInputElement.type = "text";
+                    activeInputElement.className = "border p-2 w-full rounded";
+                    activeInputElement.value = currentEditTargets.textContent.trim();
+                }
+
+                modalFieldContainer.appendChild(activeInputElement);
+                modals.classList.remove("hidden");
+            });
+        });
+
+        saveOtherBtn.addEventListener("click", () => {
+            if (currentEditTargets && activeInputElement) {
+                if (currentEditTargets.id === "skills" || currentEditTargets.id === "languages") {
+                    const itemsArray = activeInputElement.value.split(",").map(s => s.trim()).filter(Boolean);
+                    currentEditTargets.innerHTML = itemsArray.map(item => `<li class="px-2 py-1 bg-blue-200 dark:bg-blue-400 rounded-full">${item}</li>`).join("");
+                } else if (currentEditTargets.id === "experience") {
+                    const expArray = activeInputElement.value.split("\n").map(e => e.trim()).filter(Boolean);
+                    currentEditTargets.innerHTML = expArray.map(exp => `<li>${exp}</li>`).join("");
+                } else {
+                    currentEditTargets.textContent = activeInputElement.value;
+                }
+            }
+            modals.classList.add("hidden");
+            currentEditTargets = null;
+            activeInputElement = null;
+        });
+
+        cancelOtherBtn.addEventListener("click", () => {
+            modals.classList.add("hidden");
+            currentEditTargets = null;
+            activeInputElement = null;
+        });
+
+        // === MODAL LOGIC For Profile===
+        const modal = document.getElementById("editModal");
+        const modalInput = document.getElementById("modalInput");
+        const fieldSelect = document.getElementById("fieldSelect");
+        let currentEditTarget = null;
+
+        document.getElementById("editBtn").addEventListener("click", () => {
+            modal.classList.remove("hidden");
+            fieldSelect.value = "name";
+            currentEditTarget = document.getElementById("name");
+            modalInput.value = currentEditTarget.textContent.trim();
+        });
+
+        fieldSelect.addEventListener("change", () => {
+            currentEditTarget = document.getElementById(fieldSelect.value);
+            modalInput.value = currentEditTarget.textContent.trim();
+        });
+
+        document.getElementById("saveEdit").addEventListener("click", () => {
+            if (!currentEditTarget) return;
+            currentEditTarget.textContent = modalInput.value;
+            modal.classList.add("hidden");
+            currentEditTarget = null;
+        });
+
+        document.getElementById("cancelEdit").addEventListener("click", () => {
+            modal.classList.add("hidden");
+            currentEditTarget = null;
+        });
+
+
+        // === RESUME UPLOAD ===
+        const resumeUpload = document.getElementById("resumeUpload");
+        const uploadResumeBtn = document.getElementById("uploadResumeBtn");
+        const resumeLink = document.getElementById("resumeLink");
+
+        uploadResumeBtn.addEventListener("click", () => resumeUpload.click());
+        resumeUpload.addEventListener("change", (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                resumeLink.innerHTML = `<a href="${URL.createObjectURL(file)}" target="_blank" class="underline">View/Download
+            Resume</a>`;
+            }
+        });
+
+        // === ADD SOCIAL LINK ===
+        const addLinkBtn = document.getElementById("addLinkBtn");
+        const socialModal = document.getElementById("socialModal");
+        const saveLinkBtn = document.getElementById("saveLinkBtn");
+        const cancelBtn = document.getElementById("cancelBtn");
+        const socialLinks = document.getElementById("socialLinks");
+        const modalTitle = document.getElementById("modalTitle");
+
+        let editIndex = null;
+
+        function renderLinks() {
+            socialLinks.innerHTML = "";
+            let links = JSON.parse(localStorage.getItem("socialLinks") || "[]");
+
+            links.forEach((link, index) => {
+                const li = document.createElement("li");
+                li.className = "flex items-center justify-between";
+
+                li.innerHTML = `<a href="${link.url}" target="_blank" class="text-blue-600">${link.name}</a>
+             <div class="flex gap-2">
+             <button onclick="editLink(${index})" class="text-md text-yellow-600">Edit</button>
+              <button onclick="deleteLink(${index})" class="text-md text-red-600">Delete</button>
+             </div>`;
+                socialLinks.appendChild(li);
+            });
+        }
+
+        function openModal(edit = false) {
+            socialModal.classList.remove("hidden");
+            if (!edit) {
+                modalTitle.textContent = "Add Social Link";
+                document.getElementById("socialName").value = "";
+                document.getElementById("socialURL").value = "";
+                editIndex = null;
+            }
+        }
+
+        function saveLink() {
+            const name = document.getElementById("socialName").value.trim();
+            const url = document.getElementById("socialURL").value.trim();
+            if (!name || !url) return;
+
+            let links = JSON.parse(localStorage.getItem("socialLinks") || "[]");
+
+            if (editIndex !== null) {
+                links[editIndex] = { name, url };
+            } else {
+                links.push({ name, url });
+            }
+
+            localStorage.setItem("socialLinks", JSON.stringify(links));
+            renderLinks();
+            socialModal.classList.add("hidden");
+        }
+
+        function editLink(index) {
+            let links = JSON.parse(localStorage.getItem("socialLinks") || "[]");
+            document.getElementById("socialName").value = links[index].name;
+            document.getElementById("socialURL").value = links[index].url;
+            modalTitle.textContent = "Edit Social Link";
+            editIndex = index;
+            openModal(true);
+        }
+
+        function deleteLink(index) {
+            let links = JSON.parse(localStorage.getItem("socialLinks") || "[]");
+            links.splice(index, 1);
+            localStorage.setItem("socialLinks", JSON.stringify(links));
+            renderLinks();
+        }
+
+        addLinkBtn.addEventListener("click", () => openModal());
+        cancelBtn.addEventListener("click", () => socialModal.classList.add("hidden"));
+        saveLinkBtn.addEventListener("click", saveLink);
+        window.onload = renderLinks;
+        window.editLink = editLink;
+        window.deleteLink = deleteLink;
+
+    </script>
+</body>
+
+</html>

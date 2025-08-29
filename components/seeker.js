@@ -1,7 +1,8 @@
 // Reminder: Periodically audit and remove unused JavaScript code for optimal performance.
 // Use browser DevTools Coverage tab or static analysis tools to find dead code.
+
 function updateDropdown(label) {
-  document.getElementById('jobDropdown').textContent = label;
+    document.getElementById('jobDropdown').textContent = label;
 }
 
 const jlist = [
@@ -9,7 +10,7 @@ const jlist = [
         img: "../assets/google-logo.webp",
         position: "Web Developer",
         salary: "$900-1200/m",
-        type: "Full Time",
+        type: "Remote",
         link: "https://www.google.com/about/careers/applications/"
     },
     {
@@ -83,72 +84,12 @@ const jlist = [
         link: "https://about.instagram.com/about-us/careers"
     },
 ];
+
 const jobsContainer = document.getElementsByClassName("jobs-container")[0];
-for (const job of jlist) {
-    jobsContainer.innerHTML += `
-    <a href="${job.link}" class="job-links" target="_blank">
-    <div class="jList">
-    <img src="${job.img}" alt="">
-    <h3>${job.position}</h3>
-    <p>${job.salary}</p>
-    <div class="type">
-    <p>${job.type}</p>
-    </div>
-    </div>
-    </a>`
-}
 
-const filter = (value) => {
-    let storedJobs = JSON.parse(localStorage.getItem('jobs'));
+function renderJobs(jobArray) {
     jobsContainer.innerHTML = '';
-    let filteredJobs
-    if (value == "all") {
-        filteredJobs = jlist;
-    }
-    else if (value == "recent") {
-        for (const job of storedJobs) {
-            jobsContainer.innerHTML += `
-            <div class="jList">
-            <h3>${job.company_name}</h3>
-            <h3>${job.position}</h3>
-            <p>$${job.salary}/m</p>
-            <div class="type">
-            <p>${job.job_type}</p>
-            </div>
-            </div>`
-        }
-    }
-    else {
-        filteredJobs=jlist.filter(job=>job.type.toLocaleLowerCase().includes(value.toLocaleLowerCase()))
-    }
-        for (const job of filteredJobs) {
-            jobsContainer.innerHTML += `
-        <a href="${job.link}" class="job-links" target="_blank">
-        <div class="jList">
-        <img src="${job.img}" alt="">
-        <h3>${job.position}</h3>
-        <p>${job.salary}</p>
-        <div class="type">
-        <p>${job.type}</p>
-        </div>
-        </div>
-        </a>`
-        }
-
-};
-function searchandfilterInput(){
-    const query = document.getElementById('searchInput').value.toLowerCase();
-    const salary = document.getElementById('salaryFilter').value.toLowerCase();
-
-    const filteredJobs = jlist.filter(job => {
-    const minSalary = parseInt(job.salary.replace(/[^0-9\-]/g, '').split('-')[0]);
-    const matchesQuery = job.position.toLowerCase().includes(query);
-    const matchesSalary = !salary || minSalary >= parseInt(salary);
-    return matchesQuery && matchesSalary;
-    });
-
-    jobsContainer.innerHTML = '';
-    for (const job of filteredJobs) {
+    for (const job of jobArray) {
         jobsContainer.innerHTML += `
         <a href="${job.link}" class="job-links" target="_blank">
             <div class="jList">
@@ -162,51 +103,72 @@ function searchandfilterInput(){
         </a>`;
     }
 }
+
+// Initial job render
+renderJobs(jlist);
+
+const filter = (value) => {
+    let storedJobs = JSON.parse(localStorage.getItem('jobs'));
+    let filteredJobs;
+    if (value === "all") {
+        filteredJobs = jlist;
+    } else if (value === "recent") {
+        filteredJobs = storedJobs || [];
+    } else {
+        filteredJobs = jlist.filter(job =>
+            job.type.toLowerCase().includes(value.toLowerCase())
+        );
+    }
+    renderJobs(filteredJobs);
+};
+
+function searchandfilterInput() {
+    const query = document.getElementById('searchInput').value.toLowerCase();
+    const salary = document.getElementById('salaryFilter').value.toLowerCase();
+
+    const filteredJobs = jlist.filter(job => {
+        const minSalary = parseInt(job.salary.replace(/[^0-9\-]/g, '').split('-')[0]);
+        const matchesQuery = job.position.toLowerCase().includes(query);
+        const matchesSalary = !salary || minSalary >= parseInt(salary);
+        return matchesQuery && matchesSalary;
+    });
+
+    renderJobs(filteredJobs);
+}
+
 document.getElementById('searchInput').addEventListener('input', searchandfilterInput);
 document.getElementById('salaryFilter').addEventListener('change', searchandfilterInput);
 
-document.getElementsByClassName("apply-btn")[0].addEventListener("click", () => {
-    document.getElementsByClassName("apply")[0].style.visibility = "visible"
-    document.getElementsByClassName("apply")[0].style.width = "60vw"
-    document.getElementsByClassName("apply")[0].style.height = "70vh"
-})
 
-document.getElementsByClassName("Cancel")[0].addEventListener("click", () => {
-    document.getElementsByClassName("apply")[0].style.visibility = "hidden"
-    document.getElementsByClassName("apply")[0].style.width = "50vw"
-    document.getElementsByClassName("apply")[0].style.height = "60vh"
-})
+// Open filters panel
+document.getElementById("openFiltersBtn").addEventListener("click", function () {
+    document.getElementById("filterPanel").classList.add("open");
+});
 
-document.getElementsByClassName("Submit")[0].addEventListener("click", () => {
-    let seeker_name = document.getElementById("name").value
-    let seeker_skills = document.getElementById("skills").value
-    let seeker_yoe = document.getElementById("yoe").value
-    let seeker_phNo = document.getElementById("phNo").value
-    let seeker_email = document.getElementById("email").value
-    let seeker_type = document.querySelector('input[name="job-type"]:checked').value
+document.getElementById("applyFiltersbtn").addEventListener("click", function () {
+    const searchValue = document.getElementById("searchInput").value.toLowerCase();
+    const salaryValue = document.getElementById("salaryFilter").value;
+    const jobTypeValue = document.getElementById("jobType").value.toLowerCase();
 
-    if (seeker_name && seeker_skills && seeker_yoe && seeker_phNo && seeker_type) {
-        let seekerDetails = {
-            name: seeker_name,
-            skills: seeker_skills,
-            yoe: seeker_yoe,
-            phone: seeker_phNo,
-            email: seeker_email,
-            jobType: seeker_type
-        };
+    const filteredJobs = jlist.filter(job => {
+        // Extract first number from salary string safely
+        const salaryMatch = job.salary.replace(/[^0-9\-]/g, '').split('-')[0];
+        const minSalary = salaryMatch ? parseInt(salaryMatch, 10) : 0;
 
-        localStorage.setItem("seekerDetails", JSON.stringify(seekerDetails));
+        const matchesSearch = !searchValue || job.position.toLowerCase().includes(searchValue);
+        const matchesSalary = !salaryValue || minSalary >= parseInt(salaryValue, 10);
+        const matchesType = !jobTypeValue || job.type.toLowerCase().includes(jobTypeValue);
 
-        document.getElementsByClassName("apply")[0].style.visibility = "hidden"
-        document.getElementsByClassName("apply")[0].style.width = "50vw"
-        document.getElementsByClassName("apply")[0].style.height = "60vh"
-        alert("Submission successfull!")
-        document.getElementById("name").value = ''
-        document.getElementById("skills").value = ''
-        document.getElementById("yoe").value = ''
-        document.getElementById("phNo").value = ''
-        document.getElementById("email").value = ''
-        document.querySelector('input[name="job-type"]:checked').value = ''
-    }
-})
+        return matchesSearch && matchesSalary && matchesType;
+    });
 
+    renderJobs(filteredJobs);
+
+    // Close filter panel
+    document.getElementById("filterPanel").classList.remove("open");
+});
+
+// Close panel when clicking X
+document.getElementById("closeFilterIcon").addEventListener("click", function () {
+    document.getElementById("filterPanel").classList.remove("open");
+});

@@ -59,60 +59,17 @@
 
 <body>
     <header>
-<div class="headContainer">
-    <img src="../assets/logo.webp" alt="Job Junction logo" loading="lazy" class="logo" />
+        <div class="headContainer">
+            <img src="../assets/logo.webp" alt="Job Junction logo" loading="lazy" class="logo" />
 
-    <nav class="headlinks">
-      <a href="../components/about.html" target="_self">About</a>
-      <a href="../components/homepage.html">Home</a>
-      <button class="apply-btn">Apply</button>
-    </nav>
-  </div>
+            <nav class="headlinks">
+                <a href="../components/about.html" target="_self">About</a>
+                <a href="../components/homepage.html">Home</a>
+                <a href="../components/seekerprofile.html">Profile</a>
+            </nav>
         </div>
-        <div class="apply">
-            <div>
-                <h2>Provide the below details:</h2>
-                <div class="selector">
-                    <select name="jobs-type" id="dropdown" onchange="filter(value)">
-                        <option value="all">All</option>
-                        <option value="Full Time">Full Time</option>
-                        <option value="Part Time">Part Time</option>
-                        <option value="Freelancer">Freelancing</option>
-                        <option value="recent">Recently Added</option>
-                    </select>
-<button class="apply-btn">Apply</button>
-      </div>
-    </div>
-</div>
-<div class="apply">
-    <div>
-        <h2>Provide the below details:</h2>
-
-            </div>
-            <div>Name: <input type="text" name="name" id="name" class="input"></div>
-            <div>Years of experience: <input type="number" id="yoe" class="input"></div>
-            <div>Contact number: <input type="number" name="number" id="phNo" class="input"></div>
-            <div>Email: <input type="email" name="" id="email" class="input"></div>
-            <!-- Skills Input with Tagging -->
-            <div class="skill-input-container">
-                <label for="skillInput">Skills:</label>
-                <div id="tag-container"></div>
-                <input type="text" id="skillInput" placeholder="Start typing a skill..." autocomplete="off" />
-                <ul id="suggestions" class="suggestions-list"></ul>
-            </div>
-            <div class="job-type-apply">Prefered type:
-                <input type="radio" name="job-type" value="Full Time">
-                <h4>Full Time</h4>
-                <input type="radio" name="job-type" value="Part Time">
-                <h4>Part Time</h4>
-                <input type="radio" name="job-type" value="Freelancing">
-                <h4>Freelancing</h4>
-            </div>
-            <div>
-                <button class="Submit">Submit</button>
-                <button class="Cancel">Cancel</button>
-            </div>
         </div>
+        
     </header>
     <hr>
 
@@ -122,13 +79,29 @@
             <p>Most viewed and all-time-top-selling servies</p>
         </div>
         <div class="search-filter-container">
-            <input type="text" id="searchInput" class="search-bar" placeholder="Search by position..." />
-            <select id="salaryFilter" class="filter-dropdown">
+            <input type="text" id="searchInput" class="search-bar" placeholder="Search..." />
+            <button id="openFiltersBtn" class="filter-btn">Filters</button>
+        </div>
+        <div id="filterPanel" class="filter-panel">
+            <span id="closeFilterIcon" class="close-icon">&times;</span>
+            <h3>Filter Jobs</h3>
+            <label for="salaryFilter">Salary</label>
+            <select id="salaryFilter" name="salary">
                 <option value="">All Salaries</option>
                 <option value="500">$500+/m</option>
                 <option value="900">$900+/m</option>
                 <option value="1200">$1200+/m</option>
             </select>
+            <label for="jobType">Job Type</label>
+            <select name="job" id="jobType">
+                <option value="">Any</option>
+                <option value="Full Time">Full Time</option>
+                <option value="Part Time">Part Time</option>
+                <option value="Remote">Remote</option>
+                <option value="Freelance">Freelance</option>
+            </select>
+
+            <button id="applyFiltersbtn">Apply Filters</button>
         </div>
         <div class="jobs-container">
 
@@ -139,27 +112,27 @@
 
     <footer class="footer">
         <div class="footContainer">
-            
-                <div class="footer-content">
-                    <p>&copy; 2025 Job Junction. All rights reserved.</p>
-                </div>
 
-                <div class="footlinks">
-                    <a href="https://www.instagram.com/suraj_sg23/" target='_blank'>
-                        <i class="fa-brands fa-instagram"></i>
-                    </a>
-                    <a href="https://www.linkedin.com/in/suraj-s-g-dhanva-995a23298/" target='_blank'>
-                        <i class="fa-brands fa-linkedin"></i>
-                    </a>
-                    <a href="https://github.com/SurajSG23" target='_blank'>
-                        <i class="fa-brands fa-github"></i>
-                    </a>
-                </div>
-            
+            <div class="footer-content">
+                <p>&copy; 2025 Job Junction. All rights reserved.</p>
+            </div>
+
+            <div class="footlinks">
+                <a href="https://www.instagram.com/suraj_sg23/" target='_blank'>
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/suraj-s-g-dhanva-995a23298/" target='_blank'>
+                    <i class="fa-brands fa-linkedin"></i>
+                </a>
+                <a href="https://github.com/SurajSG23" target='_blank'>
+                    <i class="fa-brands fa-github"></i>
+                </a>
+            </div>
+
         </div>
-        </footer>
+    </footer>
 
-        <!-- <footer>
+    <!-- <footer>
             <div class="footContainer">
             <div>
                 <h4>Copyright &copy; 2024 Job Junction | All Rights Reserved</h4>
@@ -180,7 +153,5 @@
     </footer> -->
     <script src="../components/seeker.js"></script>
     <script src="../components/skill.js" defer></script>
-
 </body>
-
 </html>

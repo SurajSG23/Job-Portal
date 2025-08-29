@@ -53,7 +53,6 @@ header {
   z-index: 1000;
 }
 
-
 /* Flex container */
 .headContainer {
   display: flex;
@@ -99,8 +98,7 @@ header {
 }
 
 /* Links & Button Styles */
-.headlinks a,
-.apply-btn {
+.headlinks a {
   all: unset;
   font-size: 16px;
   padding: 8px 16px;
@@ -142,14 +140,13 @@ header {
   box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);
 }
 
-}
-
 .headContainer {
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 0 40px;
     height: 100%;
+    
 }
 
 .headlinks {
@@ -162,7 +159,8 @@ header {
 .headlinks a,.apply-btn {
     width: 100%;
     all: unset;
-    font-size: 18px;
+    font-size: 14px;
+    font-family: 'Times New Roman', Times, serif;
     cursor: pointer;
     padding: 8px 16px;
     border-radius: 8px;
@@ -181,7 +179,7 @@ header {
     box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);
 }
 
-#dropdown{
+/*#dropdown{
     padding: 6px;
     font-size: .8rem;
     border-radius: 8px;
@@ -200,7 +198,7 @@ header {
     background-color: rgb(226, 248, 255);
     box-shadow: 0px 2px 5px rgb(74, 183, 216);
 
-}
+}*/
 
 footer {
     position: fixed;
@@ -441,9 +439,10 @@ footer {
     font-size: 14px;
     line-height: 1.5;
     display: -webkit-box;
+    line-clamp: 2;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
-    overflow: hidden;
+    overflow: hidden; 
 }
 
 /* SKILLS TAGS */
@@ -703,54 +702,62 @@ footer {
     outline: none;
 }
 
-.filter-dropdown {
-    padding: 12px 18px;
-    border: 1px solid #dcdcdc;
-    border-radius: 8px;
-    font-size: 1.05rem;
-    background: #fff;
+.filter-btn {
+    background-color: #007bff;
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
     cursor: pointer;
-    transition: all 0.3s ease;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-    appearance: none;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%233b82f6'%3E%3Cpath fill-rule='evenodd' d='M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z' clip-rule='evenodd'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 12px center;
-    background-size: 1em;
-    padding-right: 36px;
 }
 
-.filter-dropdown:hover {
+.filter-btn:hover {
     border-color: #b3d9ff;
 }
 
-.filter-dropdown:focus {
-    border-color: #3b82f6;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
-    outline: none;
+/* panel styling */
+.filter-panel {
+    position: fixed;
+    top: 0;
+    right: -320px;
+    width: 300px;
+    height: 100%;
+    background: white;
+    box-shadow: -2px 0 8px rgba(0,0,0,0.2);
+    padding: 20px;
+    transition: right 0.3s ease-in-out;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 1000;
 }
 
-.search-wrapper {
-    position: relative;
+.filter-panel.open {
+    right: 0;
 }
 
-.clear-search {
-    position: absolute;
-    right: 10px;
-    top: 50%;
-    transform: translateY(-50%);
+.close-icon {
+    font-size: 24px;
     cursor: pointer;
-    color: #999;
-    font-size: 1.2rem;
-    background: none;
-    border: none;
-    padding: 0;
-    transition: color 0.2s ease;
-    display: none;
+    align-self: flex-end;
 }
 
-.clear-search:hover {
-    color: #333;
+.filter-panel label,
+.filter-panel select,
+.filter-panel button{
+    display: block;
+    width: 100%;
+}
+
+#applyFiltersbtn {
+    background-color: rgb(81, 198, 236);
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#applyFiltersbtn:hover {
+    background-color: #218838;
 }
